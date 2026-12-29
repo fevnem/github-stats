@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 
 # Upstream reads are bounded so a slow GitHub never holds a profile render.
 HTTP_TIMEOUT = 15

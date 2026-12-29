@@ -8,7 +8,7 @@ Type a username, choose a design and a palette, copy the snippet. Every request
 re-reads GitHub, so the numbers are current: nothing to schedule, nothing to keep
 in sync.
 
-<img alt="License" src="https://img.shields.io/badge/license-MIT-0a0710?style=flat-square&logo=opensourceinitiative&logoColor=FF00F6"> <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-0a0710?style=flat-square&logo=python&logoColor=FF00F6"> <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-0a0710?style=flat-square&logo=checkmarx&logoColor=FF00F6"> <img alt="No token required" src="https://img.shields.io/badge/token-not%20required-0a0710?style=flat-square&logo=github&logoColor=FF00F6"> <img alt="Five designs, six palettes" src="https://img.shields.io/badge/designs-5%20%C3%97%206%20palettes-0a0710?style=flat-square&logo=svg&logoColor=FF00F6"> <img alt="Deploy" src="https://img.shields.io/badge/deploy-Vercel%20%C2%B7%20Docker%20%C2%B7%20VPS-0a0710?style=flat-square&logo=docker&logoColor=FF00F6">
+<img alt="License" src="https://img.shields.io/badge/license-MIT-0a0710?style=flat-square&logo=opensourceinitiative&logoColor=FF00F6"> <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-0a0710?style=flat-square&logo=python&logoColor=FF00F6"> <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-0a0710?style=flat-square&logo=checkmarx&logoColor=FF00F6"> <img alt="No token required" src="https://img.shields.io/badge/token-not%20required-0a0710?style=flat-square&logo=github&logoColor=FF00F6"> <img alt="Six designs, six palettes" src="https://img.shields.io/badge/designs-6%20%C3%97%206%20palettes-0a0710?style=flat-square&logo=svg&logoColor=FF00F6"> <img alt="Deploy" src="https://img.shields.io/badge/deploy-Vercel%20%C2%B7%20Docker%20%C2%B7%20VPS-0a0710?style=flat-square&logo=docker&logoColor=FF00F6">
 
 <img width="100%" alt="The github-stats web UI: type a username, pick a design and a palette, copy the embed" src="assets/webui.png">
 
@@ -16,43 +16,47 @@ in sync.
 
 ---
 
-## Five activity designs
+## Six activity designs
 
-The same year of data, drawn five ways. Every design is **880×250**, so they are
+The same year of data, drawn six ways. Every design is **880×250**, so they are
 drop-in interchangeable, and every one works in every palette and both themes.
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<img width="100%" alt="Aurora — gradient area and line" src="assets/example-activity.svg"><br>
-<sub><b>Aurora</b> · <code>style=aurora</code> — the default. A gradient area with a
-line that draws itself when the card loads.</sub>
+<img width="100%" alt="Board — total, streaks and weekly bars on one card" src="assets/example-activity-board.svg"><br>
+<sub><b>Board</b> · <code>style=board</code> — the default. The total, both streaks
+and the weekly bars on one dashboard card.</sub>
 </td>
 <td width="50%" valign="top">
-<img width="100%" alt="Bars — one column per week" src="assets/example-activity-bars.svg"><br>
-<sub><b>Bars</b> · <code>style=bars</code> — one column per week, rising from the
-baseline in sequence.</sub>
+<img width="100%" alt="Aurora — gradient area and line" src="assets/example-activity.svg"><br>
+<sub><b>Aurora</b> · <code>style=aurora</code> — a gradient area with a line that
+draws itself when the card loads.</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
+<img width="100%" alt="Bars — one column per week" src="assets/example-activity-bars.svg"><br>
+<sub><b>Bars</b> · <code>style=bars</code> — one column per week, wiped in from the
+baseline.</sub>
+</td>
+<td width="50%" valign="top">
 <img width="100%" alt="Blocks — the year as a tile grid" src="assets/example-activity-blocks.svg"><br>
 <sub><b>Blocks</b> · <code>style=blocks</code> — every day as a tile, 53 columns by
-7 rows, revealed column by column.</sub>
+7 rows, revealed left to right.</sub>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <img width="100%" alt="Dial — monthly spokes around a dial" src="assets/example-activity-dial.svg"><br>
 <sub><b>Dial</b> · <code>style=dial</code> — the year as monthly spokes, with the
 headline numbers beside it.</sub>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <img width="100%" alt="Spark — just the shape" src="assets/example-activity-spark.svg"><br>
 <sub><b>Spark</b> · <code>style=spark</code> — no grid, no axes, just the shape and
 the total.</sub>
 </td>
-<td width="50%" valign="top"></td>
 </tr>
 </table>
 
@@ -67,9 +71,9 @@ never a half-drawn line.
 **Candy** or **Mono**, and each has a dark and a light tuning — the light variants
 are deepened so they hold up on a white page.
 
-<img width="100%" alt="The Blocks design in all six palettes" src="assets/palettes.png">
+<img width="100%" alt="The Board design in all six palettes" src="assets/palettes.png">
 
-<sub>All six palettes, in the <code>Blocks</code> design, dark theme, same user.</sub>
+<sub>All six palettes, in the <code>Board</code> design, dark theme, same user.</sub>
 
 ## The other two cards
 
@@ -122,7 +126,7 @@ python3 server.py --port 8000
 | --- | --- |
 | `/?user=NAME` | the web UI — preview every card, design and palette, then copy the embed |
 | `/streak?user=NAME` | total contributions, current streak, longest streak |
-| `/activity?user=NAME` | weekly totals over the last twelve months — five designs |
+| `/activity?user=NAME` | weekly totals over the last twelve months — six designs |
 | `/field?user=NAME` | the isometric 3-D contribution field |
 
 | Parameter | Values | Default | Notes |
@@ -130,7 +134,7 @@ python3 server.py --port 8000
 | `user` | any GitHub username | *required* | the service is generic — there is no default user |
 | `theme` | `dark`, `light` | `dark` | accepted by every route |
 | `palette` | `aurora`, `ember`, `ice`, `forest`, `candy`, `mono` | `aurora` | accepted by every route |
-| `style` | `aurora`, `bars`, `blocks`, `dial`, `spark` | `aurora` | `/activity` only |
+| `style` | `board`, `aurora`, `bars`, `blocks`, `dial`, `spark` | `board` | `/activity` only |
 | `motion` | `1`, `0` | `1` | `0` freezes the entrance animation |
 
 An unknown palette or style falls back to the default rather than erroring, so a typo
@@ -146,14 +150,14 @@ never hammers GitHub.
 ```html
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)"  srcset="https://YOUR-HOST/activity?user=NAME&theme=dark&palette=aurora&style=aurora">
-    <source media="(prefers-color-scheme: light)" srcset="https://YOUR-HOST/activity?user=NAME&theme=light&palette=aurora&style=aurora">
-    <img width="100%" alt="Contribution activity" src="https://YOUR-HOST/activity?user=NAME&theme=dark&palette=aurora&style=aurora">
+    <source media="(prefers-color-scheme: dark)"  srcset="https://YOUR-HOST/activity?user=NAME&theme=dark&palette=aurora&style=board">
+    <source media="(prefers-color-scheme: light)" srcset="https://YOUR-HOST/activity?user=NAME&theme=light&palette=aurora&style=board">
+    <img width="100%" alt="Contribution activity" src="https://YOUR-HOST/activity?user=NAME&theme=dark&palette=aurora&style=board">
   </picture>
 </p>
 ```
 
-Swap `/activity` for `/streak` or `/field`, and `style=` for any of the five designs.
+Swap `/activity` for `/streak` or `/field`, and `style=` for any of the six designs.
 The web UI builds this snippet for you, already pointing at the right host and
 carrying whatever you picked — the page is deep-linkable, so the whole view
 (`?user=`, `theme=`, `palette=`, `style=`, `kind=`, `motion=`) can be shared as a URL.
@@ -245,8 +249,8 @@ browser / README
 github_stats/
   app.py       router, WSGI app, serverless handler
   palettes.py  colour: base surfaces, the six palettes, derived ramps
-  styles.py    the five activity designs
-  cards.py     the streak card
+  styles.py    the six activity designs
+  cards.py     shared card chrome and the streak card
   field.py     the isometric contribution field
   github.py    calendar fetch and parse
   stats.py     totals, streaks, weekly buckets
@@ -266,7 +270,7 @@ Three things worth calling out:
   with HTTP 200, so an embed in someone's profile README never shows a
   broken-image icon.
 - **Colour and geometry are separate.** A design knows nothing about colour and a
-  palette knows nothing about layout, so five designs and six palettes multiply out
+  palette knows nothing about layout, so six designs and six palettes multiply out
   with no per-combination code.
 
 ## License

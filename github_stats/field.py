@@ -10,8 +10,10 @@ from __future__ import annotations
 import html
 import math
 
+from github_stats import cards
 from github_stats.config import (FIELD_DAYS, FIELD_H, FIELD_MAX_H, FIELD_OX, FIELD_OY,
-                                 FIELD_TW, FIELD_TH, FIELD_W, FIELD_WEEKS, MONTHS)
+                                 FIELD_TW, FIELD_TH, FIELD_W, FIELD_WEEKS, MONO, SANS,
+                                 MONTHS)
 
 Point = tuple[float, float]
 
@@ -73,7 +75,7 @@ def _column(week: int, day: int, count: int, peak: int, palette: dict, cuts: lis
     return (week - day, faces)                        # sort key: back to front
 
 
-def field_svg(palette: dict, calendar: dict) -> str:
+def field_svg(palette: dict, calendar: dict, user: str = "") -> str:
     """Draw the whole field for one resolved palette."""
     weeks = calendar["weeks"]
     days = [day for week in weeks for day in week["contributionDays"]]
@@ -112,47 +114,45 @@ def field_svg(palette: dict, calendar: dict) -> str:
         # the columns standing on it.
         x, y = _iso(week_index, 0)
         ticks.append(f'<text x="{x - 4:.0f}" y="{y + 16:.0f}" font-size="14"'
-                     f' font-family="ui-monospace,Menlo,monospace"'
+                     f' font-family="{MONO}"'
                      f' fill="{palette["tick"]}" letter-spacing="1">'
                      f'{MONTHS[int(month[5:7]) - 1]}</text>')
 
-    legend_x = corners[0][0] - 178
-    legend = [f'<text x="{legend_x:.0f}" y="{FIELD_H - 68}" font-size="11"'
-              f' font-family="ui-monospace,Menlo,monospace" fill="{palette["dim"]}"'
-              f' letter-spacing="1.4">CONTRIBUTIONS PER DAY</text>'
-              f'<text x="{legend_x:.0f}" y="{FIELD_H - 44}" font-size="11"'
-              f' font-family="ui-monospace,Menlo,monospace" fill="{palette["dim"]}"'
-              f' letter-spacing="1.4">LESS</text>']
+    legend = [f'<text x="30" y="{FIELD_H - 44}" font-size="11"'
+              f' font-family="{MONO}" fill="{palette["dim"]}"'
+              f' letter-spacing="1.6">LESS</text>']
     for index in range(5):
         fill = palette["empty_top"] if index == 0 else palette["scale"][index - 1][0]
-        legend.append(f'<rect x="{legend_x + 44 + index * 19:.0f}" y="{FIELD_H - 56}"'
+        legend.append(f'<rect x="{30 + 44 + index * 19:.0f}" y="{FIELD_H - 56}"'
                       f' width="14" height="14" rx="3" fill="{fill}"'
                       f' stroke="{palette["plane_edge"]}" stroke-width=".7"/>')
-    legend.append(f'<text x="{legend_x + 44 + 5 * 19 + 4:.0f}" y="{FIELD_H - 44}"'
-                  f' font-size="11" font-family="ui-monospace,Menlo,monospace"'
-                  f' fill="{palette["dim"]}" letter-spacing="1.4">MORE</text>')
+    legend.append(f'<text x="{30 + 44 + 5 * 19 + 4:.0f}" y="{FIELD_H - 44}"'
+                  f' font-size="11" font-family="{MONO}"'
+                  f' fill="{palette["dim"]}" letter-spacing="1.6">MORE</text>')
 
-    total = str(calendar["totalContributions"])
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {FIELD_W} {FIELD_H}" width="{FIELD_W}" height="{FIELD_H}" role="img" aria-labelledby="ct cd">
-<title id="ct">Contribution calendar, 3-D</title>
-<desc id="cd">{calendar['totalContributions']} contributions over the last 12 months, drawn as an isometric bar field.</desc>
-<defs>
-<linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
-  <stop offset="0" stop-color="{palette['bg0']}"/><stop offset="1" stop-color="{palette['bg1']}"/></linearGradient>
-<filter id="cglow" x="-12%" y="-12%" width="124%" height="128%">
-  <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="{palette['glow']}" flood-opacity=".3"/></filter>
-<linearGradient id="cscrim" x1="0" y1="0" x2="1" y2="1">
-  <stop offset="0" stop-color="{palette['bg0']}" stop-opacity=".96"/>
-  <stop offset=".5" stop-color="{palette['bg0']}" stop-opacity=".72"/>
-  <stop offset="1" stop-color="{palette['bg0']}" stop-opacity="0"/></linearGradient>
-</defs>
-<rect width="{FIELD_W}" height="{FIELD_H}" fill="url(#cbg)"/>
-<g filter="url(#cglow)">{plane}{"".join(column[1] for column in columns)}</g>
-<rect width="470" height="190" fill="url(#cscrim)"/>
-{"".join(ticks)}
-<text x="30" y="46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing="3" fill="{palette['dim']}">CONTRIBUTION FIELD &#183; LAST 12 MONTHS</text>
-<text x="30" y="106" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="46" font-weight="800" fill="{palette['total']}">{html.escape(total)}</text>
-<text x="32" y="129" font-family="ui-monospace,Menlo,monospace" font-size="12" letter-spacing="2.8" fill="{palette['dim']}">CONTRIBUTIONS</text>
-{"".join(legend)}
-</svg>
-'''
+    extra = (f'<filter id="cglow" x="-12%" y="-12%" width="124%" height="128%">'
+             f'<feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="{palette["glow"]}"'
+             f' flood-opacity=".3"/></filter>'
+             f'<linearGradient id="cscrim" x1="0" y1="0" x2="1" y2="1">'
+             f'<stop offset="0" stop-color="{palette["bg0"]}" stop-opacity=".96"/>'
+             f'<stop offset=".5" stop-color="{palette["bg0"]}" stop-opacity=".72"/>'
+             f'<stop offset="1" stop-color="{palette["bg0"]}" stop-opacity="0"/></linearGradient>')
+
+    total = html.escape(str(calendar["totalContributions"]))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {FIELD_W} {FIELD_H}"'
+            f' width="{FIELD_W}" height="{FIELD_H}" role="img" aria-labelledby="ct cd">\n'
+            f'<title id="ct">Contribution calendar, 3-D</title>\n'
+            f'<desc id="cd">{calendar["totalContributions"]} contributions over the last 12 months,'
+            f' drawn as an isometric bar field.</desc>\n'
+            + cards.chrome_open(palette, FIELD_W, FIELD_H, extra) + '\n'
+            + f'<g filter="url(#cglow)">{plane}{"".join(column[1] for column in columns)}</g>\n'
+            + '<rect width="470" height="190" fill="url(#cscrim)"/>\n'
+            + "".join(ticks) + '\n'
+            + cards.header(palette, "CONTRIBUTION FIELD &#183; LAST 12 MONTHS", FIELD_W) + '\n'
+            + f'<text x="30" y="106" font-family="{SANS}" font-size="46" font-weight="800"'
+              f' fill="url(#ink)">{total}</text>\n'
+            + f'<text x="31" y="129" font-family="{MONO}" font-size="12" letter-spacing="2.8"'
+              f' fill="{palette["dim"]}">CONTRIBUTIONS</text>\n'
+            + "".join(legend) + '\n'
+            + (cards.footer(palette, user, FIELD_H) + '\n' if user else '')
+            + cards.chrome_close(palette, FIELD_W, FIELD_H) + '\n</svg>\n')

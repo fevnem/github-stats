@@ -68,10 +68,11 @@ def render(path: str, query: str) -> tuple[int, str, bytes, list[tuple[str, str]
         if kind == "streak":
             body = streak_card(colour, user, total, current, longest)
         elif kind == "activity":
-            body = styles.render(style, colour, user, weeks, days, motion)
+            body = styles.render(style, colour, user, weeks, days, motion,
+                                 (total, current, longest))
         else:
             body = field_svg(palettes.resolve_field(palette_name, mode),
-                             as_calendar(days, total))
+                             as_calendar(days, total), user)
     except Exception as exc:                    # noqa: BLE001 - always render something
         body = error_card(kind, colour, f"GitHub read failed: {exc}")
 
