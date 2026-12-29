@@ -67,6 +67,10 @@ def _month_marks(weeks: list[tuple[str, int]]) -> list[tuple[int, str]]:
             marks.append((index, month))
     if len(marks) > 1 and marks[0][1][5:] == marks[-1][1][5:]:
         marks.pop()                                   # trailing partial month
+    # A year window usually starts a few days before January: that leading
+    # sliver would put two labels a handful of pixels apart ("DeJan").
+    if len(marks) > 1 and marks[1][0] - marks[0][0] < 3:
+        marks.pop(0)
     return marks
 
 

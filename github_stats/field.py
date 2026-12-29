@@ -104,10 +104,14 @@ def field_svg(palette: dict, calendar: dict) -> str:
             marks.append((week_index, month))
     if len(marks) > 1 and marks[0][1][5:] == marks[-1][1][5:]:
         marks.pop()                                   # trailing partial month
+    if len(marks) > 1 and marks[1][0] - marks[0][0] < 3:
+        marks.pop(0)                                  # partial leading month
     ticks = []
     for week_index, month in marks:
-        x, y = _iso(week_index, FIELD_DAYS + 0.05)
-        ticks.append(f'<text x="{x - 4:.0f}" y="{y + 17:.0f}" font-size="14"'
+        # Ticks follow the long free edge (day 0): on the far edge they ran through
+        # the columns standing on it.
+        x, y = _iso(week_index, 0)
+        ticks.append(f'<text x="{x - 4:.0f}" y="{y + 16:.0f}" font-size="14"'
                      f' font-family="ui-monospace,Menlo,monospace"'
                      f' fill="{palette["tick"]}" letter-spacing="1">'
                      f'{MONTHS[int(month[5:7]) - 1]}</text>')
@@ -146,9 +150,9 @@ def field_svg(palette: dict, calendar: dict) -> str:
 <g filter="url(#cglow)">{plane}{"".join(column[1] for column in columns)}</g>
 <rect width="470" height="190" fill="url(#cscrim)"/>
 {"".join(ticks)}
-<text x="30" y="56" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing="3" fill="{palette['dim']}">CONTRIBUTION FIELD &#183; LAST 12 MONTHS</text>
-<text x="30" y="118" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="46" font-weight="800" fill="{palette['total']}">{html.escape(total)}</text>
-<text x="{30 + len(total) * 30 + 14}" y="118" font-family="ui-monospace,Menlo,monospace" font-size="13" letter-spacing="2.5" fill="{palette['dim']}">CONTRIBUTIONS</text>
+<text x="30" y="46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing="3" fill="{palette['dim']}">CONTRIBUTION FIELD &#183; LAST 12 MONTHS</text>
+<text x="30" y="106" font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="46" font-weight="800" fill="{palette['total']}">{html.escape(total)}</text>
+<text x="32" y="129" font-family="ui-monospace,Menlo,monospace" font-size="12" letter-spacing="2.8" fill="{palette['dim']}">CONTRIBUTIONS</text>
 {"".join(legend)}
 </svg>
 '''
